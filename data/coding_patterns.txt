@@ -1,0 +1,50 @@
+<|start|>
+[PYTHON_PERFORMANCE_2025]
+Tópico: Otimização de Loops e Vetorização
+Padrão: Em vez de usar loops 'for' tradicionais para grandes volumes de dados, utilize Polars ou NumPy.
+Exemplo:
+# Lento
+for x in data: result.append(x * 2)
+# Rápido (Polars)
+import polars as pl
+df = pl.DataFrame({"val": data})
+result = df.select(pl.col("val") * 2)
+Benefício: Polars é escrito em Rust e processa dados 5-10x mais rápido que Pandas.
+<|end|>
+
+<|start|>
+[RUST_PERFORMANCE_2025]
+Tópico: Memory Management e Zero-Copy
+Padrão: Use o Newtype Pattern para segurança de tipo sem custo de performance em tempo de execução.
+Exemplo:
+struct UserId(u64);
+fn process(id: UserId) { ... }
+Explicação: O Rust compila isso como um simples u64, mas impede que você passe um ProductId por engano.
+<|end|>
+
+<|start|>
+[PYTHON_MODERN_CONCURRENCY]
+Tópico: TaskGroups (Python 3.12+)
+Padrão: Use asyncio.TaskGroup para gerenciar múltiplas tarefas assíncronas de forma segura.
+Exemplo:
+async with asyncio.TaskGroup() as tg:
+    tg.create_task(fetch_url("api.v1"))
+    tg.create_task(fetch_url("api.v2"))
+# Todas as tarefas são aguardadas automaticamente ao sair do bloco.
+<|end|>
+
+<|start|>
+[RUST_ASYNC_2025]
+Tópico: Async Closures (Rust 1.85+)
+Padrão: Use closures assíncronas para callbacks eficientes em sistemas de alta concorrência.
+Exemplo:
+let my_async_closure = async || {
+    do_something().await;
+};
+<|end|>
+
+<|start|>
+[GENERAL_ARCHITECTURE]
+Tópico: Observability e Bottlenecks
+Estratégia: Use Py-Spy para Python ou Flamegraph para Rust para identificar gargalos sem pausar o programa. Nunca otimize sem medir antes com ferramentas de profiling.
+<|end|>

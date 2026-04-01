@@ -1,0 +1,65 @@
+<|start|>
+[REASONING]
+Pergunta: Qual a diferença entre uma variável global e local em Python?
+Raciocínio:
+1. Identificar o escopo: Variáveis globais são as definidas fora de qualquer função.
+2. Identificar o escopo local: Variáveis locais são criadas dentro de funções.
+3. Comparar o acesso: Funções podem ler globais, mas não podem alterá-las facilmente sem o comando 'global'.
+4. Conclusão: Use globais com cuidado para evitar efeitos colaterais. Locais são mais seguras.
+Resposta: Globais vivem em todo o script; Locais vivem apenas na função em que foram criadas.
+<|end|>
+
+<|start|>
+[REASONING]
+Pergunta: Por que usar a função async/await?
+Raciocínio:
+1. Definir o problema: Código tradicional bloqueia a execução enquanto espera (ex: Banco de Dados).
+2. Definir a solução: Async permite que o programa faça outras tarefas enquanto espera.
+3. Sintaxe: O comando 'await' diz ao Python para liberar o processador até que a resposta chegue.
+Resposta: Melhora a performance e escalabilidade, evitando que o programa "trave" em tarefas lentas (I/O).
+<|end|>
+
+<|start|>
+[CODING_EXPERT]
+Objetivo: Implementar um Singleton em Python de forma moderna.
+Lógica: Usar uma metaclasse garante que todas as instâncias da classe apontem para o mesmo objeto na memória.
+Exemplo:
+class Singleton(type):
+    _instances = {}
+    def __call__(cls, *args, **kwargs):
+        if cls not in cls._instances:
+            cls._instances[cls] = super(Singleton, cls).__call__(*args, **kwargs)
+        return cls._instances[cls]
+
+class Database(metaclass=Singleton):
+    pass
+<|end|>
+
+<|start|>
+[COMPREHENSION]
+Pergunta: O que é complexidade O(n)?
+Explicação: Significa que o tempo de execução cresce na mesma proporção que o número de dados. Se você tem 10 itens, demora 10ms. Se tem 100 itens, demora 100ms. O loop 'for' simples é um exemplo clássico de O(n).
+<|end|>
+
+<|start|>
+[CODING_EXPERT]
+Linguagem: TypeScript
+Padrão: Dependency Injection (Injeção de Dependência)
+Benefício: Facilita testes unitários desacoplando a lógica de banco de dados ou APIs.
+Exemplo:
+interface IRepository { save(data: any): void; }
+class UserService {
+   constructor(private repository: IRepository) {}
+   execute(user: any) { this.repository.save(user); }
+}
+<|end|>
+
+<|start|>
+[REASONING]
+Pergunta: Como lidar com erros em uma API REST de forma limpa?
+Passos:
+1. Nunca retorne erro 500 para tudo.
+2. Use códigos 4xx para erros do cliente (ex: 404 para não achado).
+3. Use blocos de Try/Except globais (middleware) para capturar exceções.
+4. Padronize o JSON de erro: { "error": "mensagem", "code": 401 }.
+<|end|>

@@ -1,0 +1,65 @@
+Bem-vindo ao Nortlin Sonnet 0.5! Este é um modelo de linguagem experimental criado com a arquitetura de transformer simples. O Nortlin Sonnet 0.5 é a primeira versão da série Sonnet de modelos de linguagem. Esta versão implementa o núcleo essencial de uma LLM moderna com suporte a Self-Attention e Positional Encoding.
+
+Um Large Language Model (LLM) é um tipo de rede neural artificial treinada em vast amounts de dados de texto. Estes modelos aprendem padrões no idioma e podem fazer várias tarefas como responder perguntas, resumir textos, traduzir idiomas e muito mais.
+
+A arquitetura Transformer revolucionou o campo de aprendizado de máquina em linguagem natural. Ela utiliza mecanismo de atenção que permite ao modelo se focar em diferentes partes da entrada. O Transformer foi introduzido no artigo "Attention Is All You Need" em 2017.
+
+Self-Attention é um mecanismo fundamental em Transformers. Permite que cada posição na sequência de entrada atenda a todas as outras posições. Isso permite que o modelo capture relações de longa distância entre palavras de forma eficiente.
+
+Multi-Head Attention expande a ideia de Self-Attention usando múltiplas "cabeças" de atenção em paralelo. Cada cabeça pode aprender a se focar em diferentes tipos de relações semânticas. Quando combinadas, essas múltiplas representações fornecem uma visão mais rica dos dados.
+
+Positional Encoding é uma técnica para fornecer ao modelo informações sobre a ordem dos tokens na sequência. Como Transformers processam sequências paralelamente ao contrário de RNNs, eles não têm incorporada a noção de ordem. Positional Encoding resolve isso adicionando uma representação de posição aos embeddings.
+
+O processo de treinamento de um LLM envolve otimização dos pesos do modelo usando backpropagation e descida do gradiente. O objetivo é minimizar uma função de perda (loss) que mede como bem o modelo prevê o próximo token em uma sequência.
+
+Layer Normalization é uma técnica de normalização que estabiliza e acelera o treinamento. Em vez de normalizar sobre o batch como em Batch Normalization, ela normaliza sobre as características de cada amostra independentemente.
+
+Embedding é um mapeamento de símbolos discretos (como palavras ou characters) para vetores contínuos de dimensõescontinuously. Os embeddings permitem que redes neurais processa, combinam e manipulem símbolos de forma numérica.
+
+Dropout é uma técnica de regularização que aleatoricamente zeroa ativações de neurônios durante o treinamento. Isso previne overfitting ao forçar a rede a aprender representações redundantes de informações.
+
+Gradient Clipping é uma técnica que garante que o gradiente não exceda um certo threshold durante o treinamento. Isso é importantespecialmente em redes profundas para evitar exploding gradients.
+
+Token é a unidade básica de texto que um modelo processa. Pode ser um character, palavra, subword, ou outro. A escolha de tokenização afeta como o modelo entende o texto.
+
+Vocabulary ou Vocab é o conjunto de todos os tokens únicos que um modelo conhece. O tamanho do vocabulário é um dos trade-offs de design ao construir um modelo.
+
+Perplexity é uma métrica para avaliar modelos de linguagem. Mede como bem um modelo de probabilidade prevê uma amostra. Perplexity mais baixa significa melhor modelagem da linguagem.
+
+Sampling em geração de texto refere-se ao processo de escolher qual token gerar a seguir baseado nas probabilidades preditas pelo modelo. Top-K e Nucleus sampling são técnicas populares.
+
+Top-K Sampling mantém apenas os K tokens com maior probabilidade e reamostra a partir deles. Isso reduz a chance de gerar tokens improváveis masainda permite criatividade.
+
+Nucleus Sampling (também chamado Top-P) seleciona os tokens mais prováveis até a probabilidade cumulativa atingir p. Isso adapta dinamicamente quantos tokens são considerados baseado na distribuição.
+
+A temperatura é um parâmetro que controla quão criativa versus conservadora a geração é. Temperatura mais baixa (próxima de 0) faz o modelo mais determinístico e conservador. Temperatura alta torna a geração mais diversa e criativa.
+
+Overfitting ocorre quando um modelo memoriza os dados de treinamento em vez de aprender padrões generalizáveis. Isso resulta em bom performance em dados de treino mas fraco em dados nunca vistos antes.
+
+Underfitting ocorre quando um modelo é tão simples que falha em capturar padrões nos dados. Isso resulta em pobre performance tanto nos dados de treino quanto nos de validação/teste.
+
+Learning Rate é um hiperparâmetro que controla o tamanho dos passos que o otimizador toma durante o treinamento. Taxa muito alta causa instabilidade, muito baixa causa convergência lenta.
+
+Warmup é uma técnica onde a taxa de aprendizado aumenta gradualmente no início do treinamento e depois decai. Isso ajuda a estabilizar o treinamento especialmente para Transformers.
+
+Batch Size é o número de exemplos de treinamento processados antes de atualizar os pesos. Batches maiores fornecem gradientes mais estáveis mas usam mais memória.
+
+Epoch é uma passada completa através do dataset de treinamento durante o treinamento. Tipicamente um modelo é treinado por múltiplas épocas.
+
+Checkpointing refere-se ao ato de salvar o estado do modelo em intervalos durante o treinamento. Permite retomar o treinamento partir de um ponto anterior se necessário.
+
+Transfer Learning é uma técnica onde um modelo pré-treinado em uma tarefa é adaptado para uma tarefa diferente. Isso é muito mais eficiente que treinar do zero.
+
+Fine-tuning é um tipo de transfer learning onde um modelo pré-treinado tem seus pesos levemente ajustados em uma nova tarefa. A maioria dos LLMs modernos começam com um modelo pré-treinado.
+
+Context Window refere-se ao tamanho máximo da sequência de entrada que um modelo pode processar. Transformers tem uma context window fixa determinada durante o treinamento.
+
+Autoregressive Generation é quando o modelo gera texto um token por vez, usando os tokens anteriormente gerados como entrada para prever o próximo. É exponensível e permite controle fino.
+
+Non-Autoregressive Generation gera múltiplos tokens em paralelo. É mais rápido mas tipicamente produz qualidade mais baixa especialmente para dependências de longo alcance.
+
+Beam Search é uma técnica de decodificação que mantém os B caminhos mais prováveis em vez de apenas o melhor. Produz geralmente resultados melhores pela exploração de um espaço mais amplo.
+
+Greedy Decoding simplesmente escolhe o token com maior probabilidade em cada passo. É rápido mas pode levar a resultados subótimos especialmente para tarefas que requerem coerência de longo prazo.
+
+O Nortlin Sonnet 0.5 representar um passo importante em aprender como construir LLMs do zero começando com componentes básicos e evoluindo gradualmente para arquiteturas mais sofisticadas. Parabéns por embarcar nessa jornada de aprendizado!
