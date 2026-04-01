@@ -1,12 +1,18 @@
 # 🧠 Nort Sonnet 0.5
 
-Um modelo de linguagem (LLM) experimental construído do zero, seguindo os princípios fundamentais de Transformers.
+LLM (Large Language Model) treinado do zero com arquitetura moderna inspirada no Qwen2.5-Coder. Código + Conversação em português.
 
-## Visão Geral
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 
-O **Nort Sonnet 0.5** é uma implementação educacional de um modelo de linguagem neural baseado em Transformers com Self-Attention. A ideia é começar com o essencial e evoluir gradualmente para arquiteturas mais complexas.
+## 🚀 Features
 
-### Etapas de Desenvolvimento
+- **Arquitetura Moderna**: GQA (Grouped Query Attention), SwiGLU, RMSNorm, RoPE
+- **~100M Parâmetros**: Modelo eficiente para RTX 3060 (12GB)
+- **Tokenizer BPE**: Byte Pair Encoding para melhor compressão
+- **KV-Cache**: Inferência rápida com cache de atenção
+- **Treinamento Híbrido**: Código + Conversas
+- **100% Português**: Treinado para responder em português
 
 **🟢 Etapa 1**: Core funcional (✅ Concluído)
 - ✅ Tokenizer char-level
